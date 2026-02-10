@@ -121,11 +121,28 @@ namespace WebApplication1.Models
                 while (dr.Read())
                 {
 
-                    obj.f_id = Convert.ToInt32(dr["f_id"]);
-                    obj.fname = Convert.ToString(dr["fname"]);
-                    obj.lname = Convert.ToString(dr["lname"]);
-                    obj.salary = Convert.ToInt32(dr["salary"]);
-                    obj.hire_date = Convert.ToDateTime(dr["hire_date"]);
+                    //obj.f_id = Convert.ToInt32(dr["f_id"]);
+                    //obj.fname = Convert.ToString(dr["fname"]);
+                    //obj.lname = Convert.ToString(dr["lname"]);
+                    //obj.salary = Convert.ToInt32(dr["salary"]);
+                    //obj.hire_date = Convert.ToDateTime(dr["hire_date"]);
+
+                    obj.f_id = dr.IsDBNull(dr.GetOrdinal("f_id"))
+                                 ? 0
+                                 : dr.GetInt32(dr.GetOrdinal("f_id"));
+                    obj.fname = dr.IsDBNull(dr.GetOrdinal("fname"))
+                                   ? string.Empty
+                                   : dr.GetString(dr.GetOrdinal("fname"));
+                    obj.lname = dr.IsDBNull(dr.GetOrdinal("lname"))
+                                  ? string.Empty
+                                  : dr.GetString(dr.GetOrdinal("lname"));
+                    obj.salary = dr.IsDBNull(dr.GetOrdinal("salary"))
+                                     ? 0
+                                    : dr.GetInt32(dr.GetOrdinal("salary"));
+
+                    obj.hire_date = dr.IsDBNull(dr.GetOrdinal("hire_date"))
+                                        ? (DateTime?)null
+                                        : dr.GetDateTime(dr.GetOrdinal("hire_date"));
 
 
                 }
@@ -157,5 +174,32 @@ namespace WebApplication1.Models
             }
             finally { _con.Close(); }
         }
+
+        public bool Update(emp obj)
+        {
+            try
+            {
+                SqlCommand cmd = new SqlCommand("usp_employee_update", _con);
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.AddWithValue("@fId", obj.f_id);
+                cmd.Parameters.AddWithValue("@fname", obj.fname);
+                cmd.Parameters.AddWithValue("@lname", obj.lname);
+                cmd.Parameters.AddWithValue("@salary", obj.salary);
+                cmd.Parameters.Add("@hiredate", SqlDbType.DateTime)
+                     .Value = (object?)obj.hire_date ?? DBNull.Value;
+
+                _con.Open();
+                cmd.ExecuteNonQuery();
+                return true;
+
+            }
+            catch
+            {
+                return false;
+            }
+            finally { _con.Close(); }
+        }
+
+
     }
 }
