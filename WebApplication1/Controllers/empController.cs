@@ -12,9 +12,15 @@ namespace WebApplication1.Controllers
             _dl = dl;
         }
 
-        public IActionResult Index()
+        public IActionResult Index(string? searchString)
         {
             var res = _dl.FetchAll();
+            if (!String.IsNullOrEmpty(searchString)) 
+            { 
+                res=_dl.SearchAll(searchString);
+                ViewBag.SearchString = searchString;
+
+            }
             return View(res);
         }
         public IActionResult Del(int id)

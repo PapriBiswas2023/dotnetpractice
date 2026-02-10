@@ -200,6 +200,52 @@ namespace WebApplication1.Models
             finally { _con.Close(); }
         }
 
+        public List<emp> SearchAll(string Name)
+        {
+            List<emp> empList = new List<emp>();
+            try
+            {
+                SqlCommand cmd = new SqlCommand("usp_employee_searchGetById", _con);
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.AddWithValue("@Name", Name);
+                _con.Open();
+                SqlDataReader dr = cmd.ExecuteReader();
+                while (dr.Read())
+                {
+                    emp obj = new emp();
+                    //obj.f_id = Convert.ToInt32(dr["f_id"]);
+                    //obj.fname = Convert.ToString(dr["fname"]);
+                    //obj.lname = Convert.ToString(dr["lname"]);
+                    //obj.salary = Convert.ToInt32(dr["salary"]);
+                    //obj.hire_date = Convert.ToDateTime(dr["hire_date"]);
+                    obj.f_id = dr.IsDBNull(dr.GetOrdinal("f_id"))
+                                 ? 0
+                                 : dr.GetInt32(dr.GetOrdinal("f_id"));
+                    obj.fname = dr.IsDBNull(dr.GetOrdinal("fname"))
+                                   ? string.Empty
+                                   : dr.GetString(dr.GetOrdinal("fname"));
+                    obj.lname = dr.IsDBNull(dr.GetOrdinal("lname"))
+                                  ? string.Empty
+                                  : dr.GetString(dr.GetOrdinal("lname"));
+                    obj.salary = dr.IsDBNull(dr.GetOrdinal("salary"))
+                                     ? 0
+                                    : dr.GetInt32(dr.GetOrdinal("salary"));
+
+                    obj.hire_date = dr.IsDBNull(dr.GetOrdinal("hire_date"))
+                                        ? (DateTime?)null
+                                        : dr.GetDateTime(dr.GetOrdinal("hire_date"));
+
+
+
+
+                    empList.Add(obj);
+                }
+            }
+            catch (Exception ex) { throw; }
+            finally { _con.Close(); }
+            return empList;
+        }
+
 
     }
 }
