@@ -9,6 +9,12 @@
 <p>
     <a asp-action="Create">Create New</a>
 </p>
+@if(TempData["Sms"]!=null)
+{
+    <div class="alert alert-info">
+        @TempData["Sms"]
+    </div>
+}
 <table class="table">
     <thead>
         <tr>
@@ -49,9 +55,14 @@
                 @Html.DisplayFor(modelItem => item.hire_date)
             </td>
             <td>
-                @Html.ActionLink("Edit", "Edit", new { /* id=item.PrimaryKey */ }) |
+                @* @Html.ActionLink("Edit", "Edit", new { /* id=item.PrimaryKey */ }) |
                 @Html.ActionLink("Details", "Details", new { /* id=item.PrimaryKey */ }) |
-                @Html.ActionLink("Delete", "Delete", new { /* id=item.PrimaryKey */ })
+                @Html.ActionLink("Delete", "Delete", new { /* id=item.PrimaryKey */ }) *@
+
+                <a asp-action="Edit" class="btn btn-primary" asp-route-id="@item.f_id">Edit</a>
+                    <a asp-action="EmpDetails" class="btn btn-warning" asp-route-id="@item.f_id">Detail</a>
+                    <a asp-action="Del" class="btn btn-danger" onclick="return confirm('Are you want toolbar remove @item.fname @item.lname')" asp-route-id="@item.f_id">Delete</a>
+
             </td>
         </tr>
 }

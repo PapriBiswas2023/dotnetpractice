@@ -11,6 +11,6 @@ namespace WebApplication1.Models
 
         public int salary { get; set; }
         [DataType(DataType.Date)]
-         public  DateTime hire_date { get; set; }= DateTime.Now;
+         public  DateTime? hire_date { get; set; };
     }
 }
