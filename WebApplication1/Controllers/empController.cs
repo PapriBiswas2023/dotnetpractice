@@ -60,5 +60,37 @@ namespace WebApplication1.Controllers
             catch (Exception ex) { }
             return RedirectToAction("Index");
         }
+
+        [HttpGet]
+        public IActionResult Edit(int id)
+        {
+
+            var res = _dl.GetDetail(id);
+            return View(res);
+
+        }
+        [HttpPost]
+        public IActionResult Edit(emp obj)
+        {
+            try
+            {
+                if (obj.hire_date == null)
+                {
+                    obj.hire_date = DateTime.Now;
+                }
+                bool update=_dl.Update(obj);
+                if(update)
+                {
+                    TempData["Sms"] = "Update Successful";
+                }
+                else
+                {
+                    TempData["Sms"] = "Update Failed";
+                }
+
+            }
+            catch (Exception ex) { throw; }
+            return RedirectToAction("Index");
+        }
     }
 }
